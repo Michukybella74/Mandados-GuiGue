@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandados GuiGue</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .caja {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        p {
+            text-align: center;
+            color: #64748b;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #334155;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="caja">
+    <h1>🛵 Mandados GuiGue</h1>
+    <p>Tu delivery rápido en todo Güigüe</p>
+
+    <label>Tu Nombre:</label>
+    <input type="text" id="nombre" placeholder="Ej: Carlos Pérez">
+
+    <label>¿Qué necesitas?:</label>
+    <select id="servicio">
+        <option value="Compras (Mercado/Farmacia)">🛒 Compras (Mercado/Farmacia)</option>
+        <option value="Comida rápida">🍔 Comida rápida</option>
+        <option value="Encomienda / Llevar paquete">📦 Llevar un paquete</option>
+        <option value="Otro mandado">🛵 Otro mandado</option>
+    </select>
+
+    <label>Detalles del mandado:</label>
+    <textarea id="detalles" rows="3" placeholder="Escribe qué hay que comprar o buscar..."></textarea>
+
+    <label>Dirección de entrega en Güigüe:</label>
+    <input type="text" id="direccion" placeholder="Ej: Cerca de la hielera, calle...">
+
+    <button onclick="enviarPedido()">📲 Pedir por WhatsApp</button>
+</div>
+
+<script>
+    function enviarPedido() {
+        // 👇 AQUÍ PON TU NÚMERO DE WHATSAPP (Con el 58 adelante y sin el 0)
+        let telefono = "584128702822"; 
+
+        let nombre = document.getElementById("nombre").value;
+        let servicio = document.getElementById("servicio").value;
+        let detalles = document.getElementById("detalles").value;
+        let direccion = document.getElementById("direccion").value;
+
+        if(nombre === "" || detalles === "" || direccion === "") {
+            alert("Por favor llena todos los datos para hacer tu mandado.");
+            return;
+        }
+
+        let mensaje = "🛵 *NUEVO PEDIDO - MANDADOS GUIGUE*%0A%0A" +
+                      "👤 *Cliente:* " + nombre + "%0A" +
+                      "📌 *Servicio:* " + servicio + "%0A" +
+                      "📝 *Detalles:* " + detalles + "%0A" +
+                      "📍 *Dirección:* " + direccion;
+
+        let url = "https://wa.me/" + telefono + "?text=" + mensaje;
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>
